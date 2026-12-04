@@ -4,7 +4,7 @@
     "name": "Rain"
   },
   "metadata": {
-    "description": "Claude Code skills by Rain (sunshowers): Rust crate guidance, unsafe Rust review, and a prose style."
+    "description": "Claude Code skills by Rain (sunshowers): Rust crate guidance, Rust code hygiene, unsafe Rust review, and a prose style."
   },
   "plugins": [
     {
@@ -21,6 +21,11 @@
       "name": "rain-prose-style",
       "source": "./plugins/rain-prose-style",
       "description": "Write comments, docs, and commit messages the way Rain does: plain, complete sentences that spell out the reasoning."
+    },
+    {
+      "name": "rust-hygiene",
+      "source": "./plugins/rust-hygiene",
+      "description": "The code hygiene rules Rain applies when reviewing Rust: structure, types, naming, tests, and the patterns that read as slop."
     }
   ]
 }

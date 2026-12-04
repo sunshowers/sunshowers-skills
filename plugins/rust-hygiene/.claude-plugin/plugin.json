@@ -1,0 +1,9 @@
+{
+  "name": "rust-hygiene",
+  "description": "The code hygiene rules Rain applies when reviewing Rust: structure, types, naming, tests, and the patterns that read as slop.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Rain"
+  },
+  "license": "MIT OR Apache-2.0"
+}

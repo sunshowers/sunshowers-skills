@@ -25,6 +25,10 @@ To try it out from a local checkout instead, pass the path to the checkout:
   [Oxide](https://oxide.computer) maintain, with guidance on when each one fits. Claude
   checks it before adding a dependency or writing a helper by hand, and while reviewing
   Rust code.
+- **rust-hygiene**: the code hygiene rules I apply when reviewing Rust: where items go,
+  when a helper or wrapper is slop, how to model types and errors, naming, and what tests
+  should assert. Claude checks its own (and its subagents') diffs against these before
+  handing them over.
 - **unsafe-rust-review-experimental**: guidance for writing, documenting, and auditing
   unsafe Rust, where each safety contract is treated as a claim to be proved. It's
   experimental, so expect it to change.

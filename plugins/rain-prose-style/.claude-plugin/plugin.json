@@ -1,7 +1,7 @@
 {
   "name": "rain-prose-style",
   "description": "Write comments, docs, and commit messages the way Rain does: plain, complete sentences that spell out the reasoning.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Rain"
   },
