@@ -64,8 +64,33 @@ beats an abstract one ("words that need quoting").
 ### Define terms, once
 
 The first time a term matters, define it, in italics in docs and posts: "The period during
-which the lock is held is called the _critical section_." Don't introduce private
-shorthand, and don't name a code identifier as though the reader already knows what it does.
+which the lock is held is called the _critical section_." Start with what happens, and then
+name it. A sentence that starts with the unknown word makes the reader hold on to it before
+they know what it's about.
+
+- Bad: "A _lease_ is what `acquire` creates to reserve a worker."
+- Good: "When the user calls `acquire` to reserve a worker, a _lease_ is created."
+
+(In a glossary, the term can still come first.)
+
+Don't introduce private shorthand, and don't name a code identifier as though the reader
+already knows what it does.
+
+### Use the ordinary technical term
+
+Plain language doesn't mean avoiding technical terms. If programmers have a common name for
+something, use it. Describing it in everyday words instead makes the reader stop and
+translate it back.
+
+| Instead of | Write |
+| --- | --- |
+| the length, including the zero bytes that pad it | the length, including zero padding |
+| bits that say what happened | a bitmask of what happened |
+| the client's time is over | the timeout has expired |
+| sends an event at once | sends an event immediately |
+| somebody deletes the file | another process deletes the file |
+
+Explain the project's own words, but not words like padding, bitmask, or race.
 
 ### Be direct, and sound like a person
 
@@ -78,7 +103,36 @@ shorthand, and don't name a code identifier as though the reader already knows w
 - Emphasis with _italics_ for the word that carries the weight; **bold** for a key claim
   or conclusion.
 
+### Be grippy, but not attention grabbing
+
+_Grippy_ prose gives a reader who skims something to hold on to: the point comes first, the
+parts are visibly separate, and a concrete example stands out. _Attention grabbing_ prose
+tries to sound good. Avoid these habits, which are typical of text written by a model:
+
+- Groups of three for the rhythm ("fast, safe, and simple"). A list has as many items as
+  there are things.
+- Contrasts for effect: "It isn't just X. It's Y."
+- Dramatic short sentences, and closing lines that sum up or sound clever: "Order matters."
+- Setting up a reveal: "The catch: ...", "The result?"
+- Figurative or inflated words where a plain verb would do: "the kernel lies", "crucial".
+
 ### Use structure to help, not to compress
+
+Not everything has to be a paragraph. Pick the shape that fits the content:
+
+- **One sentence**, if that's enough.
+- **A bulleted list** for parallel things, such as cases or conditions.
+- **A numbered list** for steps, or when the order matters.
+- **Pairs of an input and its result** for rules: "`src/.*` matches `src/.env`."
+- **A small timeline, tree, or code block** when the order of events or a layout is the
+  point.
+- **Prose** for reasoning, where one thing leads to the next. An argument with "because" and
+  "so" usually gets worse as bullets.
+
+Vary the shape because the content varies. A page where everything is a list is as monotonous
+as one where everything is a paragraph.
+
+In docs and posts, also use:
 
 - Bulleted lists of full sentences, often introduced by "Some notes:" or "Some examples:".
 - Rhetorical questions to move an argument along: "What if a panic occurs?", "Is it always
@@ -90,8 +144,18 @@ shorthand, and don't name a code identifier as though the reader already knows w
 
 ### Code comments
 
-- Say why the code is this way, in a sentence or two. If there's no non-obvious why, write
-  no comment.
+Write for a good programmer who opened the file for the first time today. They know the
+language and the field, but not this project. A comment can be accurate and still make no
+sense to them, because it assumes what its author knows.
+
+- Ask first whether the reader needs the comment at all. If the code or a test's name already
+  says it, write no comment.
+- Say why the code is this way. One line or a sentence or two is often enough.
+- Put the point first. If a comment is longer than about four lines, start with a short line
+  that says the point, then an empty comment line, then the details, so that a reader can
+  stop after the first line.
+- When a comment is too long, cut whole facts that the reader doesn't need. Don't squeeze the
+  same facts into denser sentences.
 - Plain and matter-of-fact. No wit, no wordplay, no clipped headline style.
 - A comment in a test says what the test shows: "This shows that the kind comes from the
   root rather than the child."
@@ -99,6 +163,34 @@ shorthand, and don't name a code identifier as though the reader already knows w
 - End with a period. Wrap at the project's width.
 - If a comment is hard to write, the code is often the problem. Consider renaming a function
   or splitting out a helper, so that the code says it and the comment can go.
+
+These all read well:
+
+```rust
+/// Raises the limit on open files as far as the system allows.
+///
+/// The default is often low (256 on macOS). The daemon needs descriptors for clients,
+/// and on macOS also for directories that it keeps open to hear about changes in them.
+
+// The test moves the root away after the first sync. From then on, every new sync
+// fails, so a caller only gets a successful answer if it can use the first sync.
+
+// Another process can still replace the symlink, so we call `statat` before and
+// after `readlinkat` and compare. We also mustn't return B's target with A's
+// metadata:
+//
+// 1. The first `statat` sees symlink A.
+// 2. Another process renames A away, and puts symlink B in its place.
+// 3. `readlinkat` reads B's target.
+// 4. The other process renames A back.
+// 5. The second `statat` sees A again.
+//
+// We rely on these renames changing A's ctime, which is part of `Stat`, so that
+// the two `statat` results differ.
+```
+
+To check a comment, give it and the code to a reader without any context, such as a new
+agent, and ask what they didn't understand. The author can't judge this well.
 
 ### Doc comments
 
@@ -147,7 +239,7 @@ Example, from nextest:
 - End every comment with a period.
 - Use `backticks` for code, commands, file paths, and config keys, _italics_ for a term
   being defined, and **bold** for a key claim.
-- Vary sentence length: short sentences for emphasis, longer ones for nuance. Prefer the
+- Vary sentence length with the content, but don't use a short sentence for drama. Prefer the
   active voice.
 - For instructions, put the goal first: "To install a pre-built binary, run ...".
 - Use em dashes sparingly, and only for parentheticals. A colon is fine when what follows
